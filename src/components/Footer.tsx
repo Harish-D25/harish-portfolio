@@ -12,13 +12,13 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
             <h2 className="text-xl font-bold">Harish <span className="text-primary">D</span></h2>
-            <p className="text-muted-foreground text-sm mt-1">Building the future with AI and code</p>
+            <p className="text-muted-foreground text-sm mt-1">Data analytics and machine learning · Chennai</p>
           </div>
           
           <div className="flex space-x-3">
             {[
-              { icon: GithubIcon, href: "https://github.com/Harishd-dev", label: "GitHub" },
-              { icon: LinkedinIcon, href: "https://www.linkedin.com/in/harishd-dev/ ", label: "LinkedIn" },
+              { icon: GithubIcon, href: "https://github.com/harishd-dev", label: "GitHub" },
+              { icon: LinkedinIcon, href: "https://www.linkedin.com/in/harishd-dev/", label: "LinkedIn" },
               { icon: MailIcon, href: "mailto:harish.hema04@gmail.com", label: "Email" },
             ].map((item) => (
               <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer"

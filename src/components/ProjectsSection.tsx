@@ -1,80 +1,60 @@
+import { ArrowUpRight, BarChart3, TrafficCone, Monitor, CalendarDays } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { ExternalLinkIcon, GithubIcon } from "lucide-react";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
-const projects = [
-  { id: 1, title: "Lyra Voice Assistant", description: "A custom-built voice assistant using Python and NLP for tasks like weather updates, reminders, and music playback.", tags: ["Python", "NLP", "TensorFlow"], liveLink: "https://example.com", codeLink: "https://github.com/Harishd-dev?tab=repositories" },
-  { id: 2, title: "Triple-Agent Reinforcement Learning Traffic Optimizer", description: "NeonTraffic AI is a high-performance, real-time traffic simulation dashboard designed to demonstrate the evolution of Reinforcement Learning (RL) in urban infrastructure.", tags: ["ReinforcementLearning", "DeepQNetwork (DQN)", "ONNXRuntime","FastAPI","React18","CrossCloudDeployment(Vercel & Hugging Face)"], liveLink: "https://frontend-of-trafficrl2-0.vercel.app/", codeLink: "https://github.com/harishd-dev/trafficrl2.0" },
-  { id: 3, title: "ChronoGrid - Work-Time & Attendance Engine", description: "ChronoGrid is a modern full-stack timesheet system for tracking work hours, managing attendance, and generating real-time productivity insights. It features an interactive date grid, smart auto-fill scheduling, leave tracking, and seamless data import/export (PDF, Excel, CSV). Built with Next.js and Supabase, it supports both online syncing and offline local storage for uninterrupted usage.", tags: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS", "SheetJS", "jsPDF", "Framer Motion", "Offline Support"], liveLink: "https://chronogrid-v2.vercel.app", codeLink: "https://github.com/harishd-dev/chronogrid-v2.0"},
-  { id: 4, title: "Food Calorie Tracker", description: "Mobile-friendly app for tracking calorie intake, nutritional info, and personalized health goals.", tags: ["React", "Firebase", "Health"], liveLink: "https://example.com", codeLink: "https://github.com/Harishd-dev?tab=repositories" },
+const work = [
+  {
+    name: "Decathlon", area: "Retail analytics", icon: BarChart3,
+    question: "Where should our store focus its outreach?",
+    detail: "I compared four stores on turnover, margin, average basket value and units per basket. I broke down sales by sport and channel, then used customer locations to identify seven PIN codes for outreach. I presented my forecasts for the first three quarters of 2027 to the store manager.",
+    tools: "Tableau · Google Sheets · Forecasting",
+    links: [["My role at Decathlon", "#timeline"]],
+  },
+  {
+    name: "TrafficRL 2.0", area: "Reinforcement learning", icon: TrafficCone,
+    question: "When should a traffic signal change?",
+    detail: "I trained a Double DQN at a simulated four-way junction and compared it with a fixed timer and a 625-state Q-learning agent. I tracked wait time, queue length and vehicles cleared. I exported the model to ONNX and served it with FastAPI.",
+    tools: "Python · PyTorch · ONNX Runtime · FastAPI",
+    links: [["Run simulation", "https://trafficrl2-0.vercel.app/"], ["Overview", "https://frontend-of-trafficrl2-0.vercel.app/"], ["Code", "https://github.com/harishd-dev/trafficrl2.0"]],
+  },
+  {
+    name: "LYRA", area: "Desktop automation", icon: Monitor,
+    question: "What happens if a task stops halfway?",
+    detail: "I built a Windows assistant that saves task history and checkpoints. A user can review a sensitive action before it runs and pick up interrupted work. The Python backend sends progress updates to the desktop window over WebSockets.",
+    tools: "Python · FastAPI · React · Tauri",
+    links: [["Walkthrough", "https://github.com/harishd-dev/lyra-popup#how-a-request-moves-through-lyra"], ["Code", "https://github.com/harishd-dev/lyra-popup"]],
+  },
+  {
+    name: "ChronoGrid", area: "Time and attendance", icon: CalendarDays,
+    question: "How many hours did I actually work?",
+    detail: "I built a timesheet that deducts breaks, tracks leave and recalculates six attendance metrics when a shift changes. It stores entries offline, syncs with Supabase and exports reports to Excel, CSV and PDF.",
+    tools: "Next.js · TypeScript · Supabase",
+    links: [["Open app", "https://chronogrid-v2.vercel.app/login"], ["Code", "https://github.com/harishd-dev/chronogrid-v2.0"]],
+  },
 ];
 
-const ProjectsSection = () => {
-  const { ref, isVisible } = useScrollReveal();
-
+export default function ProjectsSection() {
   return (
-    <section id="projects" className="section" ref={ref}>
-      <div className={`mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-3">Portfolio</p>
-        <h2 className="section-heading">Featured Projects</h2>
-        <div className="section-divider"></div>
-      </div>
-      
-      <div className="grid md:grid-cols-2 gap-6">
-        {projects.map((project, i) => (
-          <Card key={project.id}
-            className={`glass-card hover:border-primary/30 transition-all duration-500 group hover:scale-[1.02] overflow-hidden ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
-            style={{ transitionDelay: `${200 + i * 150}ms` }}>
-            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="block relative overflow-hidden h-48 bg-muted">
-              <iframe
-                src={project.liveLink}
-                title={`${project.title} preview`}
-                className="w-[200%] h-[200%] origin-top-left scale-50 pointer-events-none border-0"
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin"
-              />
-              <div className="absolute inset-0 bg-transparent group-hover:bg-primary/5 transition-colors duration-300" />
-            </a>
-            <CardHeader>
-              <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag, index) => (
-                  <Badge key={index} variant="secondary" className="bg-secondary text-foreground/70 text-xs">{tag}</Badge>
-                ))}
-              </div>
-            </CardContent>
-            <CardFooter className="flex gap-3">
-              <Button variant="ghost" size="sm" asChild className="text-foreground/60 hover:text-foreground">
-                <a href={project.codeLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                  <GithubIcon className="h-4 w-4" /> Code
+    <section id="projects" aria-labelledby="work-heading" className="section border-t border-border">
+      <h2 id="work-heading" className="section-heading">Selected work</h2>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {work.map(({ name, area, icon: Icon, question, detail, tools, links }) => (
+          <article className="flex flex-col rounded-2xl border bg-card p-6 lg:p-9" key={name}>
+            <div className="mb-7 flex items-center gap-3 text-sm font-medium text-accent">
+              <Icon size={20} aria-hidden="true" /> {area}
+            </div>
+            <h3 className="text-2xl font-bold lg:text-3xl">{name}</h3>
+            <p className="mb-2 mt-4 font-semibold">{question}</p>
+            <p className="mb-6 leading-7 text-foreground/75">{detail}</p>
+            <p className="mt-auto text-sm text-foreground/70">{tools}</p>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t pt-5">
+              {links.map(([label, href]) => (
+                <a key={label} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-accent" href={href} aria-label={name + " · " + label}>
+                  {label}<ArrowUpRight size={16} aria-hidden="true" />
                 </a>
-              </Button>
-              <Button size="sm" asChild className="bg-primary/10 text-primary hover:bg-primary/20 border-0">
-                <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                  Live Demo <ExternalLinkIcon className="h-4 w-4" />
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
+              ))}
+            </div>
+          </article>
         ))}
-      </div>
-      
-      <div className={`mt-12 text-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-        style={{ transitionDelay: '800ms' }}>
-        <Button asChild variant="outline" className="rounded-full px-8 border-border text-foreground/70 hover:text-foreground hover:border-foreground/30">
-          <a href="https://github.com/Harishd-dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-            <GithubIcon className="h-5 w-5" /> View More on GitHub
-          </a>
-        </Button>
       </div>
     </section>
   );
-};
-
-export default ProjectsSection;
+}

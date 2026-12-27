@@ -61,21 +61,21 @@ const ContactSection = () => {
     <section id="contact" className="section" ref={ref}>
       <div className={`mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-3">Contact</p>
-        <h2 className="section-heading text-3xl md:text-4xl font-bold">Get In Touch</h2>
+        <h2 className="section-heading text-3xl md:text-4xl font-bold">Get in touch</h2>
         <div className="section-divider"></div>
       </div>
       
       <div className="grid md:grid-cols-2 gap-10">
         <div className="space-y-5">
           <h3 className={`text-xl font-semibold mb-6 text-foreground/90 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-            style={{ transitionDelay: '200ms' }}>Reach Out</h3>
+            style={{ transitionDelay: '200ms' }}>Chennai, India</h3>
           
           {[
             { 
               icon: MailIcon, 
               label: "Email", 
               value: "harish.hema04@gmail.com", 
-              href: "https://mail.google.com/mail/?view=cm&fs=1&to=harish.hema04@gmail.com" 
+              href: "mailto:harish.hema04@gmail.com" 
             },
             { 
               icon: LinkedinIcon, 
@@ -87,8 +87,8 @@ const ContactSection = () => {
             { 
               icon: GithubIcon, 
               label: "GitHub", 
-              value: "github.com/Harishd-dev", 
-              href: "https://github.com/Harishd-dev", 
+              value: "github.com/harishd-dev", 
+              href: "https://github.com/harishd-dev", 
               external: true 
             },
           ].map((item, i) => (

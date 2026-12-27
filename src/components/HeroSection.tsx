@@ -1,105 +1,28 @@
-
-import { useEffect, useState } from "react";
-import { GithubIcon, LinkedinIcon, InstagramIcon, ArrowDownIcon } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import profileImage from "@/assets/profile.png";
 
-const HeroSection = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = "smooth";
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      document.documentElement.style.scrollBehavior = "auto";
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
+export default function HeroSection() {
   return (
-    <section className="min-h-screen flex items-center relative overflow-hidden">
-      {/* Decorative circles */}
-      <div className="absolute top-24 right-[35%] w-16 h-16 border-2 border-accent rounded-full opacity-60 animate-pulse" />
-      <div className="absolute top-36 right-[28%] w-8 h-8 bg-accent rounded-full opacity-80" />
-      <div className="absolute bottom-32 left-[10%] w-3 h-3 bg-primary rounded-full opacity-60" />
-
-      <div className="container mx-auto px-6 md:px-8">
-        {/* Profile Photo - background on md+, inline on mobile */}
-        <div
-          className="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 z-0 pointer-events-none"
-          style={{ transform: `translateX(-50%) translateY(${scrollY * 0.18}px)` }}
-        >
-          <img 
-            src={profileImage} 
-            alt="Harish" 
-            className="w-[24rem] lg:w-[28rem] rounded-2xl object-contain opacity-90" 
-          />
-        </div>
-
-        <div className="relative z-10 flex flex-col md:grid md:grid-cols-2 gap-6 md:gap-8 items-center min-h-[80vh] pt-20 md:pt-0 pb-20 md:pb-0">
-          {/* Mobile photo */}
-          <div className="md:hidden flex justify-center animate-fade-in mb-2">
-            <img 
-              src={profileImage} 
-              alt="Harish" 
-              className="w-48 sm:w-56 rounded-2xl object-contain opacity-90" 
-            />
-          </div>
-
-          {/* Left Column - Intro */}
-          <div className="flex flex-col justify-center text-center md:text-left">
-            <h2 className="text-lg md:text-xl font-medium text-foreground/70 mb-2 md:mb-3 animate-fade-in">
-              Hi,
-            </h2>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-2 md:mb-3 animate-fade-in" style={{ animationDelay: "0.15s" }}>
-              I'm <span id="hero-name" className="text-primary">Harish</span>
-            </h1>
-            <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-foreground/80 mb-6 md:mb-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              AI/ML Developer & Tech Innovator
-            </h3>
-            
-            {/* Social links */}
-            <div className="flex gap-4 animate-fade-in justify-center md:justify-start" style={{ animationDelay: "0.5s" }}>
-              <a href="https://github.com/harishd-dev" target="_blank" rel="noopener noreferrer"
-                className="p-3 text-foreground/50 hover:text-primary hover:scale-125 transition-all duration-300 hover:-translate-y-1">
-                <GithubIcon className="h-5 w-5" />
-              </a>
-              <a href="https://www.linkedin.com/in/harishd-dev/" target="_blank" rel="noopener noreferrer"
-                className="p-3 text-foreground/50 hover:text-primary hover:scale-125 transition-all duration-300 hover:-translate-y-1">
-                <LinkedinIcon className="h-5 w-5" />
-              </a>
-              <a href="https://www.instagram.com/_harish.ps_/" target="_blank" rel="noopener noreferrer"
-                className="p-3 text-foreground/50 hover:text-primary hover:scale-125 transition-all duration-300 hover:-translate-y-1">
-                <InstagramIcon className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
-          
-          {/* Right Column - Expert Info */}
-          <div className="flex flex-col justify-center text-center md:text-left">
-            <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-3 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              Expert on
-            </p>
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6 animate-fade-in leading-tight" style={{ animationDelay: "0.35s" }}>
-              Building AI Systems & Innovative Solutions.
-            </h2>
-            <p className="text-foreground/50 text-sm md:text-base mb-6 md:mb-8 animate-fade-in leading-relaxed" style={{ animationDelay: "0.5s" }}>
-              A dedicated Computer Science professional specializing in AI/ML and voice assistant technologies. 
-              Let's build something amazing together.
-            </p>
-          </div>
+    <section id="home" aria-labelledby="name" className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-8 pt-28 md:grid-cols-[1.35fr_1fr] md:px-12 md:pb-16 md:pt-36">
+      <div>
+        <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-accent" /> Open to internships · Chennai or remote
+        </p>
+        <h1 id="name" className="text-5xl font-bold tracking-tight sm:text-6xl lg:text-8xl">Harish D</h1>
+        <p className="my-5 text-xl font-medium text-foreground sm:text-2xl">Data analytics &amp; machine learning</p>
+        <p className="max-w-xl text-base leading-relaxed text-foreground/75 lg:text-lg">
+          I’m finishing my M.Sc. in Applied Data Science at SRM IST. At Decathlon, I used sales and customer data to recommend seven PIN codes for outreach. In my traffic simulator, I test how long drivers wait for a green light.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 text-sm font-semibold">
+          <a href="#projects" className="inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-accent-foreground transition hover:bg-accent/90">Explore my work <ArrowDown size={17} /></a>
+          <a href="https://github.com/harishd-dev" className="inline-flex items-center gap-1 hover:text-accent">GitHub <ArrowUpRight size={16} /></a>
+          <a href="https://www.linkedin.com/in/harishd-dev/" className="inline-flex items-center gap-1 hover:text-accent">LinkedIn <ArrowUpRight size={16} /></a>
         </div>
       </div>
-      
-      {/* Scroll down indicator */}
-      <a href="#about" 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-foreground/40 hover:text-primary transition-colors animate-fade-in"
-        style={{ animationDelay: "1s" }}>
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <ArrowDownIcon className="h-4 w-4 animate-bounce" />
-      </a>
+      <div className="relative isolate mx-auto w-full max-w-xs overflow-hidden rounded-3xl md:max-w-md">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 aspect-square rounded-full bg-accent/10" />
+        <img src={profileImage} alt="Harish D" className="mx-auto h-64 w-full object-contain object-bottom md:h-[26rem] lg:h-[31rem]" />
+      </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

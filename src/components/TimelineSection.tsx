@@ -1,66 +1,22 @@
-
-import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCapIcon, BrainIcon, CodeIcon, RocketIcon } from "lucide-react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
-const timelineEvents = [
-  { id: 1, year: "2022", title: "Started Computer Science Journey", description: "Began CS studies focusing on programming fundamentals and web development.", icon: GraduationCapIcon },
-  { id: 2, year: "2023", title: "Discovered AI & Machine Learning", description: "Dove deep into AI/ML, exploring TensorFlow and Python for data science.", icon: BrainIcon },
-  { id: 3, year: "2023", title: "Built Lyra Voice Assistant", description: "Developed a custom voice assistant showcasing NLP capabilities.", icon: CodeIcon },
-  { id: 4, year: "2024", title: "Expanding Tech Stack", description: "Working on various projects while exploring new technologies and open source.", icon: RocketIcon },
+const milestones = [
+  ["2026", "Omni Sport Advisor · Decathlon Sports India", "Kilambakkam, Chennai · Part-time", "I handled over 6,000 transactions as well as returns and exchanges. Across 5,847 tracked transactions, I recorded a 98.5% “Very Satisfied” rating and a 74.4% customer opt-in rate."],
+  ["2025 – 2027 (expected)", "M.Sc. Applied Data Science", "SRM Institute of Science and Technology · Kattankulathur", "My final semester brings together my work in statistics, machine learning and data visualisation."],
+  ["2022 – 2025", "B.Sc. Computer Science", "Tagore College of Arts and Science · University of Madras", "I worked part-time as a crew member at McDonald’s during my degree and took part in the 2025 Brilliant Bharath Hackathon at Kalpakkam."],
 ];
 
-const TimelineSection = () => {
-  const { ref, isVisible } = useScrollReveal();
-
+export default function TimelineSection() {
   return (
-    <section id="timeline" className="py-24 px-6 md:px-12 bg-card/50" ref={ref}>
-      <div className="max-w-7xl mx-auto">
-        <div className={`mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-3">Timeline</p>
-          <h2 className="section-heading">My Journey</h2>
-          <div className="section-divider"></div>
-        </div>
-        
-        <div className="relative">
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-px h-full bg-border hidden md:block"></div>
-          
-          <div className="space-y-12">
-            {timelineEvents.map((event, index) => (
-              <div
-                key={event.id}
-                className={`flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} flex-col md:gap-8 gap-4
-                  transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
-                style={{ transitionDelay: `${300 + index * 200}ms` }}
-              >
-                <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'} text-center`}>
-                  <Card className="glass-card hover:border-primary/30 transition-all duration-300 hover:scale-[1.02]">
-                    <CardContent className="p-6">
-                      <div className={`flex items-center gap-3 mb-3 justify-center ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
-                        <div className="p-2 rounded-lg bg-primary/10">
-                          <event.icon className="h-5 w-5 text-primary" />
-                        </div>
-                        <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">{event.year}</span>
-                      </div>
-                      <h3 className="text-lg font-semibold mb-2">{event.title}</h3>
-                      <p className="text-muted-foreground text-sm">{event.description}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-                
-                <div className="relative z-10 hidden md:block">
-                  <div className={`w-3 h-3 bg-primary rounded-full transition-transform duration-500 ${isVisible ? 'scale-100' : 'scale-0'}`}
-                    style={{ transitionDelay: `${500 + index * 200}ms` }}></div>
-                </div>
-                
-                <div className="flex-1 hidden md:block"></div>
-              </div>
-            ))}
+    <section id="timeline" aria-label="Experience and education" className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+      {milestones.map(([years, title, place, detail]) => (
+        <article key={years} className="grid gap-4 border-t py-7 md:grid-cols-3">
+          <p className="text-sm font-semibold text-accent">{years}</p>
+          <div className="md:col-span-2">
+            <h3 className="text-xl font-bold">{title}</h3>
+            <p className="my-2 font-medium">{place}</p>
+            <p className="max-w-3xl leading-7 text-foreground/75">{detail}</p>
           </div>
-        </div>
-      </div>
+        </article>
+      ))}
     </section>
   );
-};
-
-export default TimelineSection;
+}

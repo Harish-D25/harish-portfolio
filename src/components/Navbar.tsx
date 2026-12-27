@@ -1,81 +1,37 @@
-
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { FileDownIcon, Menu } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { FileDown, Menu } from "lucide-react";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+const links = [
+  ["Work", "projects"], ["Background", "about"], ["Skills", "skills"],
+  ["Credentials", "credentials"], ["Contact", "contact"],
+];
 
-  const handleDownloadResume = () => {
-    const fileId = '1ftg5kaij6NiBEgKOYz4GltZkKFzrs3T7';
-    window.open(`https://drive.google.com/file/d/${fileId}/view`, '_blank');
-  };
-
+export default function Navbar() {
   return (
-    <nav 
-      className={cn(
-        "fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12",
-        scrolled ? "bg-background/90 backdrop-blur-md shadow-sm" : "bg-transparent"
-      )}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <a href="#" className="text-xl font-bold text-foreground">
-          Harish <span className="text-primary">D</span>
-        </a>
-        
-        <div className="hidden md:flex items-center gap-1">
-          <a href="mailto:harish.hema04@gmail.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2">
-            harish.hema04@gmail.com
-          </a>
+    <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 md:px-12">
+        <a href="#home" className="text-xl font-bold">Harish <span className="text-accent">D</span></a>
+        <div className="hidden gap-7 text-sm text-foreground/80 lg:flex">
+          {links.map(([label, id]) => <a key={id} href={"#" + id} className="hover:text-accent">{label}</a>)}
         </div>
-        
-        <div className="flex items-center gap-3">
-          <Button onClick={handleDownloadResume} variant="ghost" size="sm" className="hidden sm:flex gap-2 text-foreground/70 hover:text-foreground">
-            <FileDownIcon className="h-4 w-4" />
-            Resume
-          </Button>
-          
+        <div className="flex items-center gap-5">
+          <a href="/Harish_D_Master_CV.pdf" download className="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent">
+            <FileDown size={17} aria-hidden="true" /> Download CV
+          </a>
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full text-foreground/70 hover:text-foreground">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48 bg-card border-border">
-              <DropdownMenuItem asChild>
-                <a href="#about" className="cursor-pointer w-full">About Me</a>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a href="#timeline" className="cursor-pointer w-full">My Journey</a>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a href="#projects" className="cursor-pointer w-full">Projects</a>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a href="#skills" className="cursor-pointer w-full">Skills</a>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a href="#contact" className="cursor-pointer w-full">Contact</a>
-              </DropdownMenuItem>
+            <DropdownMenuTrigger aria-label="Open navigation" className="lg:hidden"><Menu size={22} /></DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48">
+              {links.map(([label, id]) => (
+                <DropdownMenuItem key={id} asChild>
+                  <a className="cursor-pointer py-3" href={"#" + id}>{label}</a>
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}
